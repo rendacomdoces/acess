@@ -1,0 +1,218 @@
+/* Custom Premium Styles for Renda com Doces */
+
+:root {
+    --color-bg-base: #0a0a0c;
+    --color-bg-panel: #111115;
+    --color-bg-panel-hover: #191922;
+    --color-border-subtle: rgba(255, 255, 255, 0.05);
+    
+    /* Champagne Gold Accents */
+    --color-gold-glow: rgba(223, 184, 108, 0.15);
+    --color-gold-solid: #dfb86c;
+    --color-gold-light: #f4d08b;
+    
+    /* Typography colors */
+    --color-text-title: #ffffff;
+    --color-text-body: #e5e2db;
+    --color-text-muted: #9e9ea7;
+}
+
+/* Custom Web Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.01);
+    border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(223, 184, 108, 0.1);
+    border-radius: 10px;
+    transition: background 0.3s;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(223, 184, 108, 0.3);
+}
+
+/* Glassmorphism Panel Cards */
+.glass-panel {
+    background: rgba(17, 17, 21, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--color-border-subtle);
+}
+
+/* Golden Subtle Glow Effect */
+.gold-glow-border {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.gold-glow-border::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(to bottom, rgba(223, 184, 108, 0.2), rgba(223, 184, 108, 0.03));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.gold-glow-border:hover::after {
+    background: linear-gradient(to bottom, var(--color-gold-solid), rgba(223, 184, 108, 0.1));
+    box-shadow: 0 0 15px var(--color-gold-glow);
+}
+
+/* Splash screen animation support */
+@keyframes softPulse {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 10px rgba(223, 184, 108, 0.15));
+    }
+    50% {
+        transform: scale(1.03);
+        filter: drop-shadow(0 0 20px rgba(223, 184, 108, 0.3));
+    }
+}
+
+.animate-pulse-custom {
+    animation: softPulse 2.5s infinite ease-in-out;
+}
+
+/* Sidebar navigation item active state */
+.lesson-btn.active {
+    background: rgba(223, 184, 108, 0.08) !important;
+    border-left: 2px solid var(--color-gold-solid);
+    padding-left: 8px !important;
+}
+
+.lesson-btn.active .lesson-status-icon {
+    color: var(--color-gold-solid) !important;
+}
+
+.lesson-btn.active span {
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+/* Module Active state Header card */
+.active-module-btn {
+    border-color: rgba(223, 184, 108, 0.2) !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+}
+
+/* Video Mock Custom Player Overlay styling */
+.play-overlay {
+    background: radial-gradient(circle, rgba(14,14,17,0.4) 0%, rgba(7,7,9,0.8) 100%);
+}
+
+/* Sidebar toggle classes */
+.sidebar-open #sidebar {
+    transform: translateX(0);
+}
+
+.sidebar-open #sidebar-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Custom styled content text overrides (rich text read pages) */
+.rich-text-container h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+    border-left: 3px solid var(--color-gold-solid);
+    padding-left: 0.75rem;
+}
+
+.rich-text-container h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--color-gold-light);
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.rich-text-container p {
+    font-size: 0.825rem;
+    line-height: 1.6;
+    color: var(--color-text-body);
+    margin-bottom: 1rem;
+}
+
+.rich-text-container ul {
+    margin-bottom: 1.25rem;
+    padding-left: 1rem;
+    list-style-type: none;
+}
+
+.rich-text-container ul li {
+    position: relative;
+    font-size: 0.825rem;
+    line-height: 1.6;
+    color: var(--color-text-body);
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+}
+
+.rich-text-container ul li::before {
+    content: "•";
+    color: var(--color-gold-solid);
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.rich-text-container .badge-highlight {
+    background: rgba(223, 184, 108, 0.08);
+    border: 1px solid rgba(223, 184, 108, 0.2);
+    color: var(--color-gold-light);
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+/* Highlight blocks / Notes inside course pages */
+.tip-box {
+    background: rgba(223, 184, 108, 0.04);
+    border-left: 3px solid var(--color-gold-solid);
+    padding: 1rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1.25rem 0;
+}
+
+.tip-box p {
+    margin-bottom: 0 !important;
+    font-style: italic;
+    color: var(--color-gold-light);
+}
+
+/* Smooth layout transition effects */
+.fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="h-full bg-[#0a0a0c]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método Renda com Doces - Caseirinhos Lucrativos</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0e0e11',
+                            darker: '#070709',
+                            card: '#15151b',
+                            champagne: '#dfb86c',
+                            gold: '#f4d08b',
+                            accent: '#dfb86c',
+                            textMuted: '#9e9ea7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="h-full text-gray-200 antialiased overflow-hidden font-sans selection:bg-brand-gold selection:text-brand-darker">
+
+    <!-- SPLASH SCREEN -->
+    <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-brand-darker transition-opacity duration-700">
+        <div class="relative flex flex-col items-center max-w-sm px-6 text-center">
+            <!-- Glowing Circle behind logo -->
+            <div class="absolute w-48 h-48 rounded-full bg-brand-champagne/10 blur-3xl -top-6"></div>
+            
+            <img src="logo.jpg" alt="Método Renda com Doces" class="relative z-10 w-32 h-32 rounded-full border-2 border-brand-gold/30 shadow-2xl shadow-brand-gold/10 object-cover mb-6 animate-pulse">
+            
+            <h1 class="font-display text-2xl font-bold tracking-tight text-white mb-1">MÉTODO RENDA COM DOCES</h1>
+            <p class="text-sm text-brand-champagne tracking-widest font-semibold uppercase mb-8">Caseirinhos Lucrativos</p>
+            
+            <!-- Custom Loader Bar -->
+            <div class="w-48 h-1 bg-white/5 rounded-full overflow-hidden mb-3">
+                <div class="h-full bg-gradient-to-r from-brand-champagne to-brand-gold rounded-full transition-all duration-[1500ms] ease-out w-0" id="splash-bar"></div>
+            </div>
+            <span class="text-xs text-brand-textMuted" id="splash-status">Carregando portal do aluno...</span>
+        </div>
+    </div>
+
+    <!-- MAIN APP CONTAINER -->
+    <div class="flex h-screen w-screen overflow-hidden bg-brand-darker">
+        
+        <!-- SIDEBAR (PLAYER VIEW ONLY - Toggle class 'hidden' dynamically) -->
+        <aside id="sidebar" class="hidden fixed inset-y-0 left-0 z-40 flex w-80 flex-col border-r border-white/[0.06] bg-brand-dark transition-all duration-300 md:static md:translate-x-0 -translate-x-full">
+            
+            <!-- Sidebar Header with Logo & Brand -->
+            <div class="flex items-center gap-3 border-b border-white/[0.06] px-6 py-5">
+                <img src="logo.jpg" alt="Logo" class="h-10 w-10 rounded-full border border-brand-gold/20 object-cover">
+                <div>
+                    <h2 class="font-display font-bold leading-none text-white tracking-wide text-sm">RENDA COM DOCES</h2>
+                    <span class="text-[10px] font-bold text-brand-champagne tracking-widest uppercase">Área de Membros</span>
+                </div>
+                <!-- Close Button (Mobile only) -->
+                <button onclick="toggleSidebar()" class="ml-auto flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] text-gray-400 hover:text-white md:hidden">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Home Return Link -->
+            <div class="px-4 pt-3 pb-1">
+                <button onclick="showView('dashboard')" class="flex w-full items-center gap-2 px-3 py-2 rounded-lg text-xs font-bold text-brand-champagne hover:bg-white/[0.03] transition-colors border border-brand-champagne/10">
+                    <i class="fa-solid fa-house"></i>
+                    Voltar ao Painel Inicial
+                </button>
+            </div>
+            
+            <!-- Course Progress Widget -->
+            <div class="px-6 py-4 border-b border-white/[0.06] bg-white/[0.01]">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-brand-textMuted uppercase tracking-wider">Seu Progresso</span>
+                    <span class="text-xs font-bold text-brand-gold" id="progress-percentage">0%</span>
+                </div>
+                <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-brand-champagne to-brand-gold transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <div class="flex justify-between items-center mt-2 text-[10px] text-brand-textMuted font-medium">
+                    <span id="progress-completed-text">0 de 5 concluídas</span>
+                    <span class="text-brand-champagne/80 font-bold uppercase">Rumo ao Sucesso!</span>
+                </div>
+            </div>
+            
+            <!-- Navigation List (Modules Accordion) -->
+            <nav class="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar">
+                
+                <!-- MODULE 1 -->
+                <div class="module-group" data-module="1">
+                    <button class="flex w-full items-center justify-between rounded-xl bg-white/[0.02] hover:bg-white/[0.04] p-3 text-left border border-white/[0.04] transition-all duration-200 active-module-btn" onclick="toggleModule(1)">
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-champagne/10 text-brand-champagne text-xs font-bold">1</div>
+                            <div>
+                                <h3 class="font-display text-xs font-bold text-white tracking-wide">Módulo 1: Introdução</h3>
+                                <p class="text-[10px] text-brand-textMuted">1 Aula</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-brand-textMuted transition-transform duration-200 rotate-0" id="chevron-mod-1"></i>
+                    </button>
+                    
+                    <div class="mt-2 pl-3 space-y-1 overflow-hidden transition-all duration-300 max-h-40" id="content-mod-1">
+                        <button class="lesson-btn w-full flex items-center justify-between p-2.5 rounded-lg text-left text-xs font-medium transition-all group hover:bg-white/[0.02]" data-lesson="1_1" onclick="selectLesson('1_1')">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="lesson-status-icon text-brand-textMuted group-hover:text-brand-gold transition-colors">
+                                    <i class="fa-regular fa-circle"></i>
+                                </span>
+                                <span class="truncate text-brand-textMuted group-hover:text-white transition-colors">Caseirinhos Lucrativos</span>
+                            </div>
+                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/[0.06] text-brand-textMuted font-bold shrink-0">LIVRO</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- MODULE 2 -->
+                <div class="module-group" data-module="2">
+                    <button class="flex w-full items-center justify-between rounded-xl bg-white/[0.02] hover:bg-white/[0.04] p-3 text-left border border-white/[0.04] transition-all duration-200" onclick="toggleModule(2)">
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-champagne/10 text-brand-champagne text-xs font-bold">2</div>
+                            <div>
+                                <h3 class="font-display text-xs font-bold text-white tracking-wide">Módulo 2: Receitas & Preparo</h3>
+                                <p class="text-[10px] text-brand-textMuted">2 Aulas</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-brand-textMuted transition-transform duration-200" id="chevron-mod-2"></i>
+                    </button>
+                    
+                    <div class="mt-2 pl-3 space-y-1 overflow-hidden transition-all duration-300 max-h-0" id="content-mod-2">
+                        <button class="lesson-btn w-full flex items-center justify-between p-2.5 rounded-lg text-left text-xs font-medium transition-all group hover:bg-white/[0.02]" data-lesson="2_1" onclick="selectLesson('2_1')">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="lesson-status-icon text-brand-textMuted group-hover:text-brand-gold transition-colors">
+                                    <i class="fa-regular fa-circle"></i>
+                                </span>
+                                <span class="truncate text-brand-textMuted group-hover:text-white transition-colors">Guia Definitivo PDF</span>
+                            </div>
+                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-brand-champagne/10 text-brand-champagne font-bold shrink-0">PDF</span>
+                        </button>
+                        
+                        <button class="lesson-btn w-full flex items-center justify-between p-2.5 rounded-lg text-left text-xs font-medium transition-all group hover:bg-white/[0.02]" data-lesson="2_2" onclick="selectLesson('2_2')">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="lesson-status-icon text-brand-textMuted group-hover:text-brand-gold transition-colors">
+                                    <i class="fa-regular fa-circle"></i>
+                                </span>
+                                <span class="truncate text-brand-textMuted group-hover:text-white transition-colors">Técnicas de Sucesso</span>
+                            </div>
+                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/[0.06] text-brand-textMuted font-bold shrink-0">TEXTO</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- MODULE 3 -->
+                <div class="module-group" data-module="3">
+                    <button class="flex w-full items-center justify-between rounded-xl bg-white/[0.02] hover:bg-white/[0.04] p-3 text-left border border-white/[0.04] transition-all duration-200" onclick="toggleModule(3)">
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-champagne/10 text-brand-champagne text-xs font-bold">3</div>
+                            <div>
+                                <h3 class="font-display text-xs font-bold text-white tracking-wide">Módulo 3: Montagem</h3>
+                                <p class="text-[10px] text-brand-textMuted">1 Aula</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-brand-textMuted transition-transform duration-200" id="chevron-mod-3"></i>
+                    </button>
+                    
+                    <div class="mt-2 pl-3 space-y-1 overflow-hidden transition-all duration-300 max-h-0" id="content-mod-3">
+                        <button class="lesson-btn w-full flex items-center justify-between p-2.5 rounded-lg text-left text-xs font-medium transition-all group hover:bg-white/[0.02]" data-lesson="3_1" onclick="selectLesson('3_1')">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="lesson-status-icon text-brand-textMuted group-hover:text-brand-gold transition-colors">
+                                    <i class="fa-regular fa-circle"></i>
+                                </span>
+                                <span class="truncate text-brand-textMuted group-hover:text-white transition-colors">Vídeo Aula: Montagem</span>
+                            </div>
+                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-red-950/40 text-red-400 font-bold shrink-0">VÍDEO</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- MODULE 4 (iFOOD) -->
+                <div class="module-group" data-module="4">
+                    <button class="flex w-full items-center justify-between rounded-xl bg-white/[0.02] hover:bg-white/[0.04] p-3 text-left border border-white/[0.04] transition-all duration-200" onclick="toggleModule(4)">
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-champagne/10 text-brand-champagne text-xs font-bold">4</div>
+                            <div>
+                                <h3 class="font-display text-xs font-bold text-white tracking-wide">Módulo 4: Vendas no iFood</h3>
+                                <p class="text-[10px] text-brand-textMuted">2 Aulas</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-brand-textMuted transition-transform duration-200" id="chevron-mod-4"></i>
+                    </button>
+                    
+                    <div class="mt-2 pl-3 space-y-1 overflow-hidden transition-all duration-300 max-h-0" id="content-mod-4">
+                        <button class="lesson-btn w-full flex items-center justify-between p-2.5 rounded-lg text-left text-xs font-medium transition-all group hover:bg-white/[0.02]" data-lesson="4_1" onclick="selectLesson('4_1')">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="lesson-status-icon text-brand-textMuted group-hover:text-brand-gold transition-colors">
+                                    <i class="fa-regular fa-circle"></i>
+                                </span>
+                                <span class="truncate text-brand-textMuted group-hover:text-white transition-colors">Cadastro no iFood</span>
+                            </div>
+                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-brand-champagne/10 text-brand-champagne font-bold shrink-0">PASSO A PASSO</span>
+                        </button>
+                        
+                        <button class="lesson-btn w-full flex items-center justify-between p-2.5 rounded-lg text-left text-xs font-medium transition-all group hover:bg-white/[0.02]" data-lesson="4_2" onclick="selectLesson('4_2')">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="lesson-status-icon text-brand-textMuted group-hover:text-brand-gold transition-colors">
+                                    <i class="fa-regular fa-circle"></i>
+                                </span>
+                                <span class="truncate text-brand-textMuted group-hover:text-white transition-colors">Estratégias de Delivery</span>
+                            </div>
+                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/[0.06] text-brand-textMuted font-bold shrink-0">TEXTO</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- MODULE 5 (BONUS) -->
+                <div class="module-group" data-module="5">
+                    <button class="flex w-full items-center justify-between rounded-xl bg-white/[0.02] hover:bg-white/[0.04] p-3 text-left border border-white/[0.04] transition-all duration-200" onclick="toggleModule(5)">
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-yellow-500/10 text-yellow-400 text-xs font-bold"><i class="fa-solid fa-gift"></i></div>
+                            <div>
+                                <h3 class="font-display text-xs font-bold text-white tracking-wide">Bônus Especial</h3>
+                                <p class="text-[10px] text-brand-textMuted">1 Aula</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-brand-textMuted transition-transform duration-200" id="chevron-mod-5"></i>
+                    </button>
+                    
+                    <div class="mt-2 pl-3 space-y-1 overflow-hidden transition-all duration-300 max-h-0" id="content-mod-5">
+                        <button class="lesson-btn w-full flex items-center justify-between p-2.5 rounded-lg text-left text-xs font-medium transition-all group hover:bg-white/[0.02]" data-lesson="5_1" onclick="selectLesson('5_1')">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="lesson-status-icon text-brand-textMuted group-hover:text-brand-gold transition-colors">
+                                    <i class="fa-regular fa-circle"></i>
+                                </span>
+                                <span class="truncate text-brand-textMuted group-hover:text-white transition-colors">Planilha Editável Canva</span>
+                            </div>
+                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-yellow-950/40 text-yellow-400 font-bold shrink-0">BÔNUS</span>
+                        </button>
+                    </div>
+                </div>
+
+            </nav>
+            
+
+        </aside>
+
+        <!-- BACKDROP FOR MOBILE SIDEBAR -->
+        <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 z-30 bg-black/60 backdrop-blur-sm transition-opacity duration-300 opacity-0 pointer-events-none md:hidden"></div>
+
+        <!-- 1. DASHBOARD VIEW (Full Width Home Panel) -->
+        <div id="view-dashboard" class="flex-1 flex flex-col h-full overflow-y-auto custom-scrollbar bg-brand-darker">
+            
+            <!-- Dashboard Hero Banner -->
+            <section class="relative flex flex-col items-center justify-center pt-28 pb-12 px-4 sm:py-20 sm:px-6 border-b border-white/[0.06] bg-gradient-to-b from-[#14141a]/50 to-brand-darker overflow-hidden text-center">
+                <!-- Radial Ambient Glow -->
+                <div class="absolute w-[500px] h-[300px] rounded-full bg-brand-champagne/[0.03] blur-3xl -top-12"></div>
+                
+                <!-- Logo -->
+                <img src="logo.jpg" alt="Logo Método Renda com Doces" class="h-20 w-20 sm:h-28 sm:w-28 rounded-full border-2 border-brand-gold/30 shadow-2xl shadow-brand-gold/5 object-cover mb-4 sm:mb-6 relative z-10">
+                
+                <!-- Title & Text -->
+                <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-white tracking-tight leading-none mb-2.5 sm:mb-3 relative z-10">MÉTODO RENDA COM DOCES</h1>
+                <p class="text-[10px] sm:text-sm font-semibold tracking-[0.2em] text-brand-champagne uppercase mb-3 sm:mb-4 relative z-10">Aprenda • Produza • Venda • Fature</p>
+                <p class="text-[11px] sm:text-xs text-brand-textMuted max-w-xl mx-auto leading-relaxed relative z-10">
+                    Sua jornada para transformar ingredientes simples em uma confeitaria lucrativa de sucesso, trabalhando direto do conforto da sua cozinha.
+                </p>
+                
+                <!-- Floating Dashboard Progress Info -->
+                <div class="mt-6 bg-brand-card/80 border border-white/[0.06] rounded-xl sm:rounded-2xl px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col sm:flex-row items-center gap-4 relative z-10 shadow-lg backdrop-blur-md max-w-md w-full">
+                    <div class="text-center sm:text-left flex-1 w-full">
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="text-[9px] sm:text-[10px] font-bold text-brand-textMuted uppercase tracking-wider">Seu Progresso Total</span>
+                            <span class="text-xs font-bold text-brand-gold" id="dash-progress-percentage">0%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+                            <div id="dash-progress-bar" class="h-full bg-gradient-to-r from-brand-champagne to-brand-gold transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <button onclick="startFirstLesson()" class="rounded-xl bg-brand-gold hover:bg-brand-champagne px-5 py-2.5 text-xs font-bold text-brand-darker transition-all duration-300 shadow-md shadow-brand-gold/5 shrink-0 flex items-center gap-2 w-full sm:w-auto justify-center">
+                        Estudar Agora
+                        <i class="fa-solid fa-play text-[10px]"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Dashboard Grid of Modules (Matches reference image style) -->
+            <section class="max-w-6xl mx-auto w-full px-6 py-12 md:py-16">
+                
+                <h2 class="font-display text-lg font-bold text-white mb-8 border-l-2 border-brand-gold pl-3 tracking-wide">Módulos do Curso</h2>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                    
+                    <!-- MODULE CARD 1 -->
+                    <div class="group relative flex flex-col rounded-2xl bg-brand-card border border-white/[0.04] overflow-hidden cursor-pointer hover:border-brand-gold/20 hover:-translate-y-1 shadow-lg transition-all duration-300" onclick="openModuleFromDashboard(1)">
+                        <!-- Top neon glow bar -->
+                        <div class="h-1 w-full bg-gradient-to-r from-brand-champagne to-brand-gold opacity-60 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="absolute inset-0 bg-brand-champagne/[0.01] pointer-events-none"></div>
+                        
+                        <div class="p-6 flex-1 flex flex-col">
+                            <!-- Card Info Header -->
+                            <div class="flex justify-between items-start mb-6">
+                                <span class="text-[10px] font-bold tracking-widest text-brand-champagne uppercase">MÓDULO 1</span>
+                                <span class="text-[9px] px-2 py-0.5 rounded-full bg-white/[0.04] text-brand-textMuted font-bold border border-white/[0.02]">1 AULA</span>
+                            </div>
+                            
+                            <!-- Middle Image (Decorative) -->
+                            <div class="relative w-full h-32 rounded-lg border border-white/[0.04] mb-6 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=600&auto=format&fit=crop" alt="Introdução" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100">
+                                <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent"></div>
+                            </div>
+                            
+                            <!-- Card Title -->
+                            <h3 class="font-display font-bold text-white text-sm tracking-wide leading-snug group-hover:text-brand-gold transition-colors mb-2">Introdução e Boas-Vindas</h3>
+                            <p class="text-[11px] text-brand-textMuted leading-relaxed flex-1">
+                                Caseirinhos Lucrativos: Guia completo para começar do zero absoluto na confeitaria caseira.
+                            </p>
+                            
+                            <!-- Play button action indicator -->
+                            <div class="flex items-center gap-1.5 text-[10px] font-bold text-brand-champagne mt-4 group-hover:translate-x-1 transition-transform">
+                                Acessar Módulo
+                                <i class="fa-solid fa-chevron-right text-[8px]"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MODULE CARD 2 -->
+                    <div class="group relative flex flex-col rounded-2xl bg-brand-card border border-white/[0.04] overflow-hidden cursor-pointer hover:border-brand-gold/20 hover:-translate-y-1 shadow-lg transition-all duration-300" onclick="openModuleFromDashboard(2)">
+                        <!-- Top neon glow bar -->
+                        <div class="h-1 w-full bg-gradient-to-r from-brand-champagne to-brand-gold opacity-60 group-hover:opacity-100 transition-opacity"></div>
+                        
+                        <div class="p-6 flex-1 flex flex-col">
+                            <!-- Card Info Header -->
+                            <div class="flex justify-between items-start mb-6">
+                                <span class="text-[10px] font-bold tracking-widest text-brand-champagne uppercase">MÓDULO 2</span>
+                                <span class="text-[9px] px-2 py-0.5 rounded-full bg-white/[0.04] text-brand-textMuted font-bold border border-white/[0.02]">2 AULAS</span>
+                            </div>
+                            
+                            <!-- Middle Image (Decorative) -->
+                            <div class="relative w-full h-32 rounded-lg border border-white/[0.04] mb-6 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=600&auto=format&fit=crop" alt="Receitas e Preparo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100">
+                                <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent"></div>
+                            </div>
+                            
+                            <!-- Card Title -->
+                            <h3 class="font-display font-bold text-white text-sm tracking-wide leading-snug group-hover:text-brand-gold transition-colors mb-2">Receitas & Preparo</h3>
+                            <p class="text-[11px] text-brand-textMuted leading-relaxed flex-1">
+                                O Guia Definitivo do Método Renda com Doces em PDF e técnicas fundamentais de cozimento.
+                            </p>
+                            
+                            <!-- Play button action indicator -->
+                            <div class="flex items-center gap-1.5 text-[10px] font-bold text-brand-champagne mt-4 group-hover:translate-x-1 transition-transform">
+                                Acessar Módulo
+                                <i class="fa-solid fa-chevron-right text-[8px]"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MODULE CARD 3 -->
+                    <div class="group relative flex flex-col rounded-2xl bg-brand-card border border-white/[0.04] overflow-hidden cursor-pointer hover:border-brand-gold/20 hover:-translate-y-1 shadow-lg transition-all duration-300" onclick="openModuleFromDashboard(3)">
+                        <!-- Top neon glow bar -->
+                        <div class="h-1 w-full bg-gradient-to-r from-brand-champagne to-brand-gold opacity-60 group-hover:opacity-100 transition-opacity"></div>
+                        
+                        <div class="p-6 flex-1 flex flex-col">
+                            <!-- Card Info Header -->
+                            <div class="flex justify-between items-start mb-6">
+                                <span class="text-[10px] font-bold tracking-widest text-brand-champagne uppercase">MÓDULO 3</span>
+                                <span class="text-[9px] px-2 py-0.5 rounded-full bg-white/[0.04] text-brand-textMuted font-bold border border-white/[0.02]">1 AULA</span>
+                            </div>
+                            
+                            <!-- Middle Image (Decorative) -->
+                            <div class="relative w-full h-32 rounded-lg border border-white/[0.04] mb-6 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1511018556340-d16986a1c194?q=80&w=600&auto=format&fit=crop" alt="Vídeo Aula Montagem" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100">
+                                <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent"></div>
+                            </div>
+                            
+                            <!-- Card Title -->
+                            <h3 class="font-display font-bold text-white text-sm tracking-wide leading-snug group-hover:text-brand-gold transition-colors mb-2">Vídeo Aula Montagem</h3>
+                            <p class="text-[11px] text-brand-textMuted leading-relaxed flex-1">
+                                Aprenda em detalhes como fazer a montagem perfeita e decorações que aumentam o valor.
+                            </p>
+                            
+                            <!-- Play button action indicator -->
+                            <div class="flex items-center gap-1.5 text-[10px] font-bold text-brand-champagne mt-4 group-hover:translate-x-1 transition-transform">
+                                Acessar Módulo
+                                <i class="fa-solid fa-chevron-right text-[8px]"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MODULE CARD 4 -->
+                    <div class="group relative flex flex-col rounded-2xl bg-brand-card border border-white/[0.04] overflow-hidden cursor-pointer hover:border-brand-gold/20 hover:-translate-y-1 shadow-lg transition-all duration-300" onclick="openModuleFromDashboard(4)">
+                        <!-- Top neon glow bar -->
+                        <div class="h-1 w-full bg-gradient-to-r from-brand-champagne to-brand-gold opacity-60 group-hover:opacity-100 transition-opacity"></div>
+                        
+                        <div class="p-6 flex-1 flex flex-col">
+                            <!-- Card Info Header -->
+                            <div class="flex justify-between items-start mb-6">
+                                <span class="text-[10px] font-bold tracking-widest text-brand-champagne uppercase">MÓDULO 4</span>
+                                <span class="text-[9px] px-2 py-0.5 rounded-full bg-white/[0.04] text-brand-textMuted font-bold border border-white/[0.02]">2 AULAS</span>
+                            </div>
+                            
+                            <!-- Middle Image (Decorative) -->
+                            <div class="relative w-full h-32 rounded-lg border border-white/[0.04] mb-6 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1526367790999-0150786686a2?q=80&w=600&auto=format&fit=crop" alt="Vendas no iFood" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100">
+                                <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent"></div>
+                            </div>
+                            
+                            <!-- Card Title -->
+                            <h3 class="font-display font-bold text-white text-sm tracking-wide leading-snug group-hover:text-brand-gold transition-colors mb-2">Vendas no iFood Delivery</h3>
+                            <p class="text-[11px] text-brand-textMuted leading-relaxed flex-1">
+                                Cadastre sua confeitaria, configure a loja e domine estratégias de cardápio e combos para faturar muito.
+                            </p>
+                            
+                            <!-- Play button action indicator -->
+                            <div class="flex items-center gap-1.5 text-[10px] font-bold text-brand-champagne mt-4 group-hover:translate-x-1 transition-transform">
+                                Acessar Módulo
+                                <i class="fa-solid fa-chevron-right text-[8px]"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MODULE CARD 5 (BONUS) -->
+                    <div class="group relative flex flex-col rounded-2xl bg-brand-card border border-white/[0.04] overflow-hidden cursor-pointer hover:border-brand-gold/20 hover:-translate-y-1 shadow-lg transition-all duration-300" onclick="openModuleFromDashboard(5)">
+                        <!-- Top neon glow bar -->
+                        <div class="h-1 w-full bg-gradient-to-r from-yellow-500 to-amber-600 opacity-60 group-hover:opacity-100 transition-opacity"></div>
+                        
+                        <div class="p-6 flex-1 flex flex-col">
+                            <!-- Card Info Header -->
+                            <div class="flex justify-between items-start mb-6">
+                                <span class="text-[10px] font-bold tracking-widest text-yellow-400 uppercase">BÔNUS ESPECIAL</span>
+                                <span class="text-[9px] px-2 py-0.5 rounded-full bg-yellow-500/10 text-yellow-400 font-bold border border-yellow-500/15">1 AULA</span>
+                            </div>
+                            
+                            <!-- Middle Image (Decorative) -->
+                            <div class="relative w-full h-32 rounded-lg border border-white/[0.04] mb-6 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=600&auto=format&fit=crop" alt="Planilha de precificação" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100">
+                                <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent"></div>
+                            </div>
+                            
+                            <!-- Card Title -->
+                            <h3 class="font-display font-bold text-white text-sm tracking-wide leading-snug group-hover:text-yellow-400 transition-colors mb-2">Planilha de Custos & Precificação</h3>
+                            <p class="text-[11px] text-brand-textMuted leading-relaxed flex-1">
+                                Uma planilha pronta e editável diretamente no Canva. Pese seus ingredientes, digite os custos e veja seu lucro líquido.
+                            </p>
+                            
+                            <!-- Play button action indicator -->
+                            <div class="flex items-center gap-1.5 text-[10px] font-bold text-yellow-400 mt-4 group-hover:translate-x-1 transition-transform">
+                                Acessar Bônus
+                                <i class="fa-solid fa-chevron-right text-[8px]"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+            
+            <!-- Footer -->
+            <footer class="mt-auto border-t border-white/[0.04] py-8 px-4 text-center text-brand-textMuted text-[10px] bg-brand-dark">
+                <p>© 2026 Método Renda com Doces. Todos os direitos reservados.</p>
+                <p class="mt-1 opacity-60">Portal do Aluno Oficial • Caseirinhos Lucrativos</p>
+            </footer>
+        </div>
+
+        <!-- 2. ACTIVE LESSON PLAYER VIEW (Hides default. Toggle classes via JS) -->
+        <main id="view-player" class="hidden flex-1 flex flex-col h-full overflow-hidden bg-brand-darker">
+            
+            <!-- HEADER -->
+            <header class="flex h-16 items-center justify-between border-b border-white/[0.06] px-6 bg-brand-dark relative z-10 shrink-0">
+                <div class="flex items-center gap-4">
+                    <!-- Hamburger button (Mobile) -->
+                    <button onclick="toggleSidebar()" class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] text-gray-400 hover:text-white md:hidden transition-colors">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    
+                    <div>
+                        <span class="text-[10px] font-bold text-brand-champagne uppercase tracking-wider" id="header-module-name">MÓDULO 1: INTRODUÇÃO</span>
+                        <h1 class="font-display font-extrabold text-white leading-tight tracking-wide text-xs sm:text-sm" id="header-lesson-title">Caseirinhos Lucrativos</h1>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <!-- Complete Lesson Toggle -->
+                    <button id="complete-btn" onclick="toggleCurrentLessonCompletion()" class="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-white/[0.08] bg-white/[0.02] hover:bg-white/[0.05] text-[10px] sm:text-xs font-bold text-gray-300 hover:text-white transition-all">
+                        <i id="complete-btn-icon" class="fa-regular fa-circle text-brand-champagne"></i>
+                        <span id="complete-btn-text" class="hidden sm:inline">Marcar como Concluída</span>
+                    </button>
+                    
+                    <div class="h-6 w-px bg-white/[0.08]"></div>
+                    
+                    <!-- Dashboard Return Header Button (Desktop Only) -->
+                    <button onclick="showView('dashboard')" class="hidden md:flex items-center justify-center h-9 w-9 rounded-lg border border-white/[0.08] text-gray-400 hover:text-white transition-colors" title="Painel Geral">
+                        <i class="fa-solid fa-house text-xs"></i>
+                    </button>
+                    
+                    <!-- Profile Avatar -->
+                    <div class="flex items-center gap-3">
+                        <div class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-champagne/10 border border-brand-gold/20 text-brand-gold">
+                            <i class="fa-solid fa-user text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- PLAYER WORKSPACE CONTAINER -->
+            <div class="flex-1 overflow-y-auto custom-scrollbar bg-brand-darker flex flex-col">
+                
+                <!-- CONTENT BOX -->
+                <div class="flex-1 max-w-5xl mx-auto w-full px-0 sm:px-4 py-4 sm:py-6 md:px-8 md:py-8 space-y-4 sm:space-y-6">
+                    
+                    <!-- DYNAMIC VIEWER BOX -->
+                    <div class="overflow-hidden rounded-none sm:rounded-2xl border-x-0 sm:border border-y sm:border-y border-white/[0.06] bg-brand-dark shadow-2xl relative shadow-black/40">
+                        
+                        <!-- VIDEO PANEL -->
+                        <div id="viewer-video" class="hidden aspect-video relative bg-black w-full overflow-hidden group">
+                            <div class="absolute inset-0 z-0 flex items-center justify-center">
+                                <iframe id="video-iframe" class="w-full h-full pointer-events-auto" 
+                                    src="https://www.youtube-nocookie.com/embed/tBByI2ZcZms?controls=1&modestbranding=1&rel=0" 
+                                    title="Vídeo Aula Montagem" 
+                                    frameborder="0" 
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                    allowfullscreen></iframe>
+                            </div>
+                            <div class="absolute bottom-4 left-4 z-10 pointer-events-none bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/10 text-[10px] text-brand-champagne font-medium transition-opacity duration-300 opacity-0 group-hover:opacity-100 flex items-center gap-2">
+                                <i class="fa-solid fa-circle-info"></i>
+                                Hospedagem integrada. Use a barra para navegar pelo conteúdo da aula!
+                            </div>
+                        </div>
+
+                        <!-- TEXT / RICH DOCUMENT VIEW -->
+                        <div id="viewer-text" class="p-5 sm:p-8 space-y-6 min-h-[300px]">
+                            <!-- Skeleton loader -->
+                            <div class="animate-pulse space-y-4">
+                                <div class="h-6 bg-white/5 w-1/3 rounded-lg"></div>
+                                <div class="h-4 bg-white/5 w-full rounded-lg"></div>
+                                <div class="h-4 bg-white/5 w-5/6 rounded-lg"></div>
+                                <div class="h-4 bg-white/5 w-2/3 rounded-lg"></div>
+                            </div>
+                        </div>
+
+                         <!-- PDF VIEWER BOX -->
+                        <div id="viewer-pdf" class="hidden w-full sm:h-[600px] h-auto relative bg-brand-dark flex flex-col">
+                            <!-- Top bar with PDF details and local Download button -->
+                            <div class="flex items-center justify-between px-4 py-3 sm:px-6 sm:py-3.5 border-b border-white/[0.06] bg-[#111115] shrink-0">
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-regular fa-file-pdf text-brand-gold text-sm"></i>
+                                    <span class="text-xs font-bold text-white">Guia Definitivo de Receitas</span>
+                                </div>
+                                <a href="./guia_definitivo.pdf" download="Guia Definitivo - Caseirinhos Lucrativos.pdf" class="flex items-center gap-1 py-1 px-2.5 rounded-lg bg-brand-gold hover:bg-brand-champagne text-[10px] font-bold text-brand-darker transition-colors shrink-0">
+                                    <i class="fa-solid fa-download text-[9px]"></i>
+                                    <span class="hidden xs:inline">Baixar PDF</span>
+                                    <span class="inline xs:hidden">Baixar</span>
+                                </a>
+                            </div>
+                            
+                            <!-- DESKTOP/TABLET Embedded PDF Iframe -->
+                            <div class="hidden sm:block flex-1 w-full bg-[#1b1b22]">
+                                <iframe src="./guia_definitivo.pdf#toolbar=1" class="w-full h-full border-0" title="Guia Definitivo PDF Reader"></iframe>
+                            </div>
+                            
+                            <!-- MOBILE PDF ACCESS (95% of users) -->
+                            <div class="block sm:hidden p-6 text-center space-y-6 bg-brand-dark flex flex-col items-center">
+                                <div class="relative">
+                                    <div class="absolute -inset-1 rounded-full bg-brand-gold/10 blur-xl animate-pulse"></div>
+                                    <div class="relative flex h-16 w-16 items-center justify-center rounded-full bg-brand-champagne/10 border border-brand-gold/25 text-brand-gold">
+                                        <i class="fa-regular fa-file-pdf text-2xl"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="max-w-xs">
+                                    <h3 class="font-display text-sm font-bold text-white mb-2">Leitura Otimizada para Celular</h3>
+                                    <p class="text-[11px] text-brand-textMuted leading-relaxed">
+                                        Os navegadores de celular bloqueiam a exibição de PDFs diretamente na página. Para ler o guia completo com todas as receitas, clique no botão abaixo para abrir o leitor do seu celular:
+                                    </p>
+                                </div>
+                                
+                                <div class="w-full space-y-2.5">
+                                    <a href="./guia_definitivo.pdf" target="_blank" class="flex items-center justify-center gap-2 rounded-xl bg-brand-gold hover:bg-brand-champagne px-5 py-3 text-xs font-bold text-brand-darker shadow-lg shadow-brand-gold/10 transition-all w-full">
+                                        <i class="fa-regular fa-eye"></i>
+                                        Ler E-book no Celular
+                                    </a>
+                                    <a href="./guia_definitivo.pdf" download class="flex items-center justify-center gap-2 rounded-xl border border-white/[0.08] hover:bg-white/[0.02] px-5 py-3 text-xs font-bold text-white transition-all w-full">
+                                        <i class="fa-solid fa-download"></i>
+                                        Salvar no Celular (PDF)
+                                    </a>
+                                </div>
+                                
+                                <!-- Quick Recipes Preview list in mobile -->
+                                <div class="w-full border-t border-white/[0.04] pt-4 mt-2 text-left">
+                                    <h4 class="text-[10px] font-bold text-brand-champagne uppercase tracking-wider mb-2">O que você encontrará no guia:</h4>
+                                    <ul class="text-[11px] text-brand-textMuted space-y-1.5 pl-2 list-inside list-disc">
+                                        <li>Ingredientes e proporções das Massas Base</li>
+                                        <li>Recheios Gourmet mais vendidos (Ninho, Brigadeiro, etc.)</li>
+                                        <li>Tempo de forno, rendimentos e custos sugeridos</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CANVA SPREADSHEET BOX -->
+                        <div id="viewer-spreadsheet" class="hidden p-5 sm:p-8 text-center space-y-6 flex flex-col items-center justify-center min-h-[300px]">
+                            <div class="relative">
+                                <div class="absolute -inset-1 rounded-full bg-yellow-500/10 blur-xl animate-pulse"></div>
+                                <div class="relative flex h-20 w-20 items-center justify-center rounded-full bg-yellow-500/10 border border-yellow-500/20 text-yellow-400">
+                                    <i class="fa-solid fa-table text-3xl"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="max-w-md">
+                                <h3 class="font-display text-xl font-bold text-white mb-2">Planilha de Custos & Precificação Pronta</h3>
+                                <p class="text-xs text-brand-textMuted leading-relaxed">
+                                    Calcule custos de insumos, margens de lucro líquidas e crie preços de venda de forma 100% inteligente com a planilha editável pronta no Canva!
+                                </p>
+                            </div>
+                            
+                            <div class="w-full max-w-sm">
+                                <a href="https://canva.link/eu1zsvqmq4muro5" target="_blank" class="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-400 hover:to-amber-500 px-6 py-3.5 text-xs font-bold text-white shadow-lg shadow-yellow-500/10 transition-all duration-300 w-full group">
+                                    Acessar Planilha no Canva
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- VIEWPORT NAVIGATION -->
+                        <div class="flex flex-row gap-2 items-center justify-between p-4 bg-brand-dark rounded-none sm:rounded-xl border-x-0 sm:border border-y sm:border-y border-white/[0.04]">
+                            <button id="prev-lesson-btn" class="flex items-center gap-1 text-[10px] sm:text-xs font-bold text-brand-textMuted hover:text-white transition-colors py-2 px-2.5 rounded-lg border border-transparent hover:border-white/[0.06] hover:bg-white/[0.01]" onclick="navigateLesson(-1)">
+                                <i class="fa-solid fa-arrow-left"></i>
+                                Anterior
+                            </button>
+                            
+                            <div class="text-[9px] sm:text-[10px] font-bold text-brand-champagne/80 tracking-widest uppercase" id="lesson-index-indicator">
+                                AULA 1 DE 5
+                            </div>
+                            
+                            <button id="next-lesson-btn" class="flex items-center gap-1 text-[10px] sm:text-xs font-bold text-brand-textMuted hover:text-white transition-colors py-2 px-2.5 rounded-lg border border-transparent hover:border-white/[0.06] hover:bg-white/[0.01]" onclick="navigateLesson(1)">
+                                Próxima
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ABOUT LESSON SPECIFICS -->
+                    <div class="bg-brand-dark border-x-0 sm:border border-y sm:border-y border-white/[0.04] rounded-none sm:rounded-2xl p-5 sm:p-6 space-y-4 shadow-xl">
+                        <div class="flex items-center gap-3 border-b border-white/[0.06] pb-4">
+                            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-champagne/10 text-brand-champagne text-xs">
+                                <i class="fa-solid fa-book-open"></i>
+                            </span>
+                            <div>
+                                <h3 class="font-display font-bold text-white text-sm">Detalhes do Conteúdo</h3>
+                                <p class="text-[10px] text-brand-textMuted">Informações adicionais e links importantes</p>
+                            </div>
+                        </div>
+                        
+                        <div id="lesson-details-content" class="text-xs text-brand-textMuted leading-relaxed space-y-3">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- COMMENTS MODULE FORUM -->
+                    <div class="bg-brand-dark border-x-0 sm:border border-y sm:border-y border-white/[0.04] rounded-none sm:rounded-2xl p-5 sm:p-6 space-y-6 shadow-xl">
+                        
+                        <div class="flex items-center justify-between border-b border-white/[0.06] pb-4">
+                            <div class="flex items-center gap-3">
+                                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-champagne/10 text-brand-champagne text-xs">
+                                    <i class="fa-regular fa-comments"></i>
+                                </span>
+                                <div>
+                                    <h3 class="font-display font-bold text-white text-sm">Comunidade de Alunos</h3>
+                                    <p class="text-[10px] text-brand-textMuted">Interaja e compartilhe sua experiência</p>
+                                </div>
+                            </div>
+                            <span id="comments-count" class="text-xs font-bold px-2 py-0.5 rounded-full bg-white/[0.06] text-brand-champagne">0 comentários</span>
+                        </div>
+                        
+                        <!-- Write Comment Form -->
+                        <form id="comment-form" onsubmit="handleCommentSubmit(event)" class="space-y-3">
+                            <div class="relative rounded-xl border border-white/[0.08] bg-brand-darker focus-within:border-brand-gold/40 transition-colors p-3">
+                                <textarea id="comment-text" required rows="3" placeholder="Deixe seu comentário, dúvida ou feedback sobre essa aula..." class="w-full resize-none border-0 bg-transparent p-0 text-xs text-white placeholder-gray-500 focus:ring-0 focus:outline-none custom-scrollbar"></textarea>
+                                
+                                <div class="flex items-center justify-between border-t border-white/[0.04] pt-2 mt-2">
+                                    <span class="text-[9px] text-brand-textMuted flex items-center gap-1">
+                                        <i class="fa-solid fa-lock text-brand-champagne/60"></i>
+                                        Postagem salva localmente no navegador.
+                                    </span>
+                                    <button type="submit" class="rounded-lg bg-brand-gold hover:bg-brand-champagne px-4 py-1.5 text-[11px] font-bold text-brand-darker transition-colors shadow-lg shadow-brand-gold/5 flex items-center gap-1.5">
+                                        Postar
+                                        <i class="fa-solid fa-paper-plane text-[9px]"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                        
+                        <!-- List of comments -->
+                        <div id="comments-list" class="space-y-4 divide-y divide-white/[0.04]">
+                            <!-- Loaded dynamically -->
+                        </div>
+                        
+                    </div>
+
+                </div>
+
+                <!-- FOOTER -->
+                <footer class="mt-auto border-t border-white/[0.04] py-6 px-4 text-center text-brand-textMuted text-[10px] bg-brand-dark">
+                    <p>© 2026 Método Renda com Doces. Produzido para confeiteiras de sucesso.</p>
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <!-- App Engine Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
